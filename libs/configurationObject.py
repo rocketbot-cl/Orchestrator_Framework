@@ -1,8 +1,32 @@
 import requests
 
+
+DEFAULT_CONNECT_TIMEOUT = 30
+DEFAULT_READ_TIMEOUT = 300
+GET_READ_TIMEOUT = 60
+
+def request(method, url, timeout=None, **kwargs):
+    if timeout in (None, ""):
+        timeout = (DEFAULT_CONNECT_TIMEOUT,
+                   GET_READ_TIMEOUT if method.upper() == "GET" else DEFAULT_READ_TIMEOUT)
+    elif isinstance(timeout, (int, float)):
+        timeout = (timeout, timeout)
+    elif isinstance(timeout, str):
+        timeout = (float(timeout), float(timeout))
+
+    try:
+        return requests.request(method, url, timeout=timeout, **kwargs)
+    except requests.exceptions.ConnectTimeout:
+        raise Exception(f"Could not connect within {timeout[0]:g} seconds.")
+    except requests.exceptions.ReadTimeout:
+        raise Exception(f"Server did not respond within {timeout[1]:g} seconds.")
+    except requests.exceptions.ConnectionError as error:
+        raise Exception(f"Connection error: {error}")
+
 class ConfigObject:
 
-    def __init__(self, token, server_, email_, pass_, apikey_, proxies, verify_ssl=True):
+    def __init__(self, token, server_, email_, pass_, apikey_, proxies, verify_ssl=True,
+                 timeout_opcional=None):
         self.token = token
         self.server_ = server_
         self.email_ = email_
@@ -10,16 +34,18 @@ class ConfigObject:
         self.proxies = proxies
         self.apikey_ = apikey_
         self.verify_ssl = verify_ssl
+        self.timeout_opcional = timeout_opcional
 
     def post(self, endpoint, data=None, json_data=None):
         content_type = 'application/json' if json_data is not None else 'application/x-www-form-urlencoded'
         headers = {'Authorization': 'Bearer ' + self.token, 'content-type': content_type}
-        return requests.post(
+        return request('POST', 
             self.server_ + endpoint,
             data=data, json=json_data,
             headers=headers,
             proxies=self.proxies,
-            verify=self.verify_ssl
+            verify=self.verify_ssl,
+            timeout=self.timeout_opcional
         )
 
     @staticmethod

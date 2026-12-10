@@ -5,6 +5,32 @@ import os
 import configparser
 import ast
 import re
+import requests
+
+
+def request(method, url, timeout=None, **kwargs):
+    DEFAULT_CONNECT_TIMEOUT = 30
+    DEFAULT_READ_TIMEOUT = 300
+    GET_READ_TIMEOUT = 60
+
+    if timeout is None:
+        timeout = GetParams("timeout_opcional")
+    if timeout in (None, ""):
+        timeout = (DEFAULT_CONNECT_TIMEOUT,
+                   GET_READ_TIMEOUT if method.upper() == "GET" else DEFAULT_READ_TIMEOUT)
+    elif isinstance(timeout, str):
+        timeout = float(timeout)
+    if isinstance(timeout, (int, float)):
+        timeout = (timeout, timeout)
+
+    try:
+        return requests.request(method, url, timeout=timeout, **kwargs)
+    except requests.exceptions.ConnectTimeout:
+        raise Exception(f"Could not connect within {timeout[0]:g} seconds.")
+    except requests.exceptions.ReadTimeout:
+        raise Exception(f"Server did not respond within {timeout[1]:g} seconds.")
+    except requests.exceptions.ConnectionError as error:
+        raise Exception(f"Connection error: {error}")
 
 tmp_global_obj = tmp_global_obj # type: ignore
 GetParams = GetParams # type: ignore
@@ -24,6 +50,10 @@ global configFormObject
 global instance_key_ini
 
 module = GetParams('module')
+timeout_opcional = GetParams("timeout_opcional")
+
+if "configFormObject" in globals():
+    configFormObject.timeout_opcional = timeout_opcional
 
 def _first_param(*names):
     for name in names:
@@ -191,13 +221,15 @@ if module in ('Login', 'loginNOC'):
             raise Exception("Please provide an API Key, credentials, or a noc.ini file")
         orchestrator_service = OrchestatorCommon(
             server=server_, user=username, password=password,
-            ini_path=path, apikey=api_key
+            ini_path=path, apikey=api_key,
+            timeout_opcional=GetParams("timeout_opcional")
         )
         token = orchestrator_service.get_authorization_token(verify=verify_ssl)
         server_ = orchestrator_service.server
         configFormObject = ConfigObject(
             token, server_, orchestrator_service.user,
-            orchestrator_service.password, api_key, None, verify_ssl
+            orchestrator_service.password, api_key, None, verify_ssl,
+            timeout_opcional=GetParams("timeout_opcional")
         )
         res = configFormObject.post('/api/formData/all')
         if res.status_code != 200:
@@ -221,7 +253,7 @@ if module == 'GetTasks':
     var_ = GetParams('result')
 
     try:
-        res = requests.post(configFormObject.server_ + f'/api/tasks/list',
+        res = request('POST', configFormObject.server_ + f'/api/tasks/list',
                             headers={'Authorization': "Bearer " + configFormObject.token}, proxies=None)
         
         res_ = res.json()
@@ -249,7 +281,7 @@ if module == 'AddTask':
         payload['name'] = name_
 
     try:
-        res = requests.post(configFormObject.server_ + f'/api/tasks/add',
+        res = request('POST', configFormObject.server_ + f'/api/tasks/add',
                             json=payload,
                             headers={'Authorization': "Bearer " + configFormObject.token}, proxies=None)
         
@@ -288,7 +320,7 @@ if module == 'PriorityTask': #Listo
         
         data = {'priority': priority_value}
         print("PAYLOAD ENVIADO:", data)
-        res = requests.post(configFormObject.server_ + f'/api/tasks/{key_}/setPriority', json=data,
+        res = request('POST', configFormObject.server_ + f'/api/tasks/{key_}/setPriority', json=data,
                             headers={'Authorization': "Bearer " + configFormObject.token}, proxies=None)
         res_ = res.json()
         if res.status_code == 200:
@@ -319,7 +351,7 @@ if module == 'AddTransaction':
         
         data = {}
         data['transaction'] = json.dumps(df.to_dict('records')[0])
-        res = requests.post(configFormObject.server_ + f'/api/tasks/{task_key}/addTransaction', json=data,
+        res = request('POST', configFormObject.server_ + f'/api/tasks/{task_key}/addTransaction', json=data,
                             headers={'Authorization': 'Bearer ' + configFormObject.token, 'Content-Type': 'application/json'}, proxies=configFormObject.proxies)
         
         res_ = res.json()
@@ -351,7 +383,7 @@ if module == 'AddTransactions':
         data = {}
         data['transactions'] = json.dumps(df.to_dict('records'))
         
-        res = requests.post(configFormObject.server_ + f'/api/tasks/{task_key}/addTransactions', json=data,
+        res = request('POST', configFormObject.server_ + f'/api/tasks/{task_key}/addTransactions', json=data,
                             headers={'Authorization': 'Bearer ' + configFormObject.token, 'Content-Type': 'application/json'}, proxies=configFormObject.proxies)
         
         res_ = res.json()
@@ -369,7 +401,7 @@ if module == 'GetUnprocessedTransactions': #Listo
     var_ = GetParams('result')
 
     try:
-        res = requests.post(configFormObject.server_ + f'/api/tasks/{task_key}/getUnprocessedTransactions',
+        res = request('POST', configFormObject.server_ + f'/api/tasks/{task_key}/getUnprocessedTransactions',
                             headers={'Authorization': "Bearer " + configFormObject.token, 'Content-Type': 'application/json'}, proxies=configFormObject.proxies)
         
         res_ = res.json()
@@ -404,7 +436,7 @@ if module == 'SetStatus': #Revisar con Cori
         raise Exception("Transaction ID is needed.")
     try:
         data = {'transaction': transaction_id, 'status': status_, 'locked': locked_value}
-        res = requests.post(configFormObject.server_ + f'/api/tasks/{task_key}/setTransactionStatus', json=data,
+        res = request('POST', configFormObject.server_ + f'/api/tasks/{task_key}/setTransactionStatus', json=data,
                             headers={'Authorization': "Bearer " + configFormObject.token, 'Content-Type': 'application/json'}, proxies=configFormObject.proxies)
         print("STATUS CODE:", res.status_code)
         res_ = res.json()
@@ -433,7 +465,7 @@ if module == 'SendAlert':
 
     try:
         data = {'processToken': token_, 'message': log_}
-        res = requests.post(configFormObject.server_ + '/api/rocketbot/alert', json=data,
+        res = request('POST', configFormObject.server_ + '/api/rocketbot/alert', json=data,
                             headers={'Authorization': "Bearer " + configFormObject.token, 'content-type': 'application/json'}, proxies=configFormObject.proxies)
         res_ = res.json()
         if res.status_code == 200:
@@ -458,7 +490,7 @@ if module == 'SendLog':
 
     try:
         data = {'processToken': token_, 'key': instance_, 'log': log_, 'type': type_}
-        res = requests.post(configFormObject.server_ + '/api/rocketbot/log', json=data,
+        res = request('POST', configFormObject.server_ + '/api/rocketbot/log', json=data,
                             headers={'Authorization': "Bearer " + configFormObject.token, 'content-type': 'application/json'}, proxies=configFormObject.proxies)
         res_ = res.json()
         if res.status_code != 200:
@@ -475,7 +507,7 @@ if module == "StopFramework":
 
     try:
         data = {"instance": instance_, "process": token_, "stop_framework": 1}
-        res = requests.post(configFormObject.server_ + '/api/robots/setFrameworkStatus', json=data,
+        res = request('POST', configFormObject.server_ + '/api/robots/setFrameworkStatus', json=data,
                             headers={'Authorization': "Bearer " + configFormObject.token, 'content-type': 'application/json'}, proxies=configFormObject.proxies)
         
         res_ = res.json()

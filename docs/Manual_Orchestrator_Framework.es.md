@@ -26,6 +26,7 @@ Inicie sesión en NOC utilizando unda de las opciones, API Key, archivo noc.ini 
 |URL Servidor|URL del servidor a donde se conecta|https://roc.myrb.io/|
 |API KEY|User APIKey|eyJ0eXAiOiJKV2QiLCJhbGciOiJIUzI1MiJ9.eyJpc3MiOiJudHRwczpcL1wvZGV2My5teXJiLmlwXC9hcGlcL3VzZXJzXC9hcGlrZXlcL2dlbmVyYXRlIiwiaWF0IjoxNjg5MDI0NDI2LCJleHAiOjE3NTIwOTY0MjYsIm5iZiI6MTY4OTAyNDQyNiwianRpIjoiSUxQQWRoY3F3NkM1RmllUCIsInN1YiI6MzIsInBydiI6Ijg3ZTBhZjFlZjlmZDE1ODEyZmRlYzk3MTUzYTE0ZTBiMDQ3NTQ2YWEiLCJub2MiOm51bGx9.HZ4oFuOXL_VBlqAHyWkgJQr29bbBLSBnmcx6ij27zaI|
 |Asignar a variable|Variable donde guardar resultado sin {}|var|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Tareas - Obtener Tareas
   
@@ -33,6 +34,7 @@ Obtener tareas
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
 |Asignar resultado a Variable|Variable donde guardar|Variable|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Tareas - Crear Tarea
   
@@ -42,6 +44,7 @@ Agrega una nueva tarea
 |Nombre de la tarea|Variable donde debe ingresarse el nombre de la tarea|Task name|
 |Task Key|Variable donde guardar la key de la nueva tarea, sin {}|key|
 |Asignar resultado a Variable|Variable donde guardar|Variable|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Tareas - Establecer Prioridad
   
@@ -51,6 +54,7 @@ Establecer la prioridad de una tarea
 |Task Key|Task Key||
 |Prioridad|Prioridad de la tarea||
 |Asignar resultado a Variable|Variable donde guardar|Variable|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Tareas - Agregar Transacción
   
@@ -61,6 +65,7 @@ Agrega una nueva transacción
 |Transacción|Transacción a enviar. La entrada debe ser una lista de listas, siendo los encabezados el primer valor de la lista principal.|[['Header1', 'Header2', 'Header3'],[1, 2, 3]]|
 |Tiene Encabezados|If checked, it will take the first list as the transaction title.|True|
 |Asignar resultado a Variable|Variable donde guardar|Variable|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Tareas - Agregar multiples Transacciones
   
@@ -71,6 +76,7 @@ Agrega nuevas transacción
 |Transacciones|Transacciones a enviar. La entrada debe ser una lista de listas, siendo los encabezados el primer valor de la lista principal.|[['Header1', 'Header2', 'Header3'],[1, 2, 3],[4, 5, 6],[7, 8, 9]]|
 |Tiene Encabezados|If checked, it will take the first list as the transactions titles.|True|
 |Asignar resultado a Variable|Variable donde guardar|Variable|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Tareas - Obtener transacciones sin procesar
   
@@ -79,6 +85,7 @@ Obtenga todas las transacciones no procesadas de una tarea
 | --- | --- | --- |
 |Task Key|Task Key||
 |Asignar resultado a Variable|Variable donde guardar|Variable|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Tarea - Establecer estado
   
@@ -90,6 +97,7 @@ Cambiar el estado de una transacción
 |Transaction ID|Transaction ID||
 |Estado|Seleccione el estado de la transaccion||
 |Asignar resultado a Variable|Variable donde guardar|Variable|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Enviar alerta
   
@@ -99,6 +107,7 @@ Envia un mensaje de alerta a los correos electrónicos configurados en el proces
 |Process Token|Variable donde debe ingresarse el token del proceso a revisar si debe detenerse o no|LGPS8DYPJCAVECEF|
 |Asignar resultado a Variable|Variable donde guardar|Variable|
 |Mensaje|Mensaje que se enviara al correo definido en el alerta del proceso||
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Enviar log personalizado
   
@@ -109,6 +118,7 @@ Enviar log personalizado
 |Process Token|Variable donde debe ingresarse el token del proceso a revisar si debe detenerse o no|LGPS8DYPJCAVECEF|
 |Mensaje|Mensaje que se enviara al correo definido en el alerta del proceso||
 |Tipo|Seleccionar el tipo de log a enviar.|info|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Detener Framework
   
@@ -118,6 +128,7 @@ Enviar orden para detener el framework
 |Instancia del proceso|ID de la instancia del proceso a detener|a2f64d5d9988c|
 |Process Token|Token del proceso a detener|LGPS8DYPJCAVECEF|
 |Asignar resultado a Variable|Variable donde guardar|Variable|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### ¿Debe detenerse el Framework?
   
@@ -127,6 +138,7 @@ Verifica si el framework debe detenerse
 |Instancia del proceso|Variable donde debe ingresarse la instancia del proceso|a2f64d5d9988c|
 |Process Token|Variable donde debe ingresarse el token del proceso a revisar si debe detenerse o no|LGPS8DYPJCAVECEF|
 |Asignar resultado a Variable|Variable donde guardar|Variable|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Obtener Asset Específico
   
@@ -138,6 +150,7 @@ Obtiene el asset especifico que se le indique
 |Key de Instancia|Key de instancia del proceso|6241c3a1dd96f8f92f|
 |Obtener datos adicionales|Marca para obtener datos extra de los Assets|True|
 |Asignar resultado a Variable|Variable donde se guardara el resultado. Nombre de variable sin llaves {}|Variable|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Obtener Todos los Assets
   
@@ -146,6 +159,7 @@ Obtiene todos los Assets y los asigna a la variable correspondiente
 | --- | --- | --- |
 |Obtener datos adicionales|Marca para obtener datos extra de los Assets|True|
 |Asignar resultado a Variable|Variable donde se guardara el resultado. Nombre de variable sin llaves {}|Variable|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Agregar Asset
   
@@ -159,6 +173,7 @@ Agrega un Asset a tu Orquestador
 |Tipo del Asset|Tipo del Asset a agregar|General|
 |Valor del Asset|Valor del Asset a agregar|Un valor|
 |Asignar resultado a Variable|Variable donde se guardara el resultado. Nombre de variable sin llaves {}|Variable|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Modificar Asset
   
@@ -173,6 +188,7 @@ Modifica el asset especifico que se le indique
 |Nuevo tipo del Asset|Nuevo tipo del Asset a modificar|General|
 |Nuevo valor del Asset|Nuevo valor del Asset a modificar|Un valor|
 |Asignar resultado a Variable|Variable donde se guardara el resultado. Nombre de variable sin llaves {}|Variable|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Eliminar Asset
   
@@ -181,3 +197,4 @@ Elimina un Asset existente mediante su ID.
 | --- | --- | --- |
 |Id del Asset|ID del Asset que se desea eliminar.|Id_Asset|
 |Asignar resultado a Variable|Variable donde se guardara el resultado. Nombre de variable sin llaves {}|Variable|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|

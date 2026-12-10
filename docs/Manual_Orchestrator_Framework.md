@@ -26,6 +26,7 @@ Login to NOC using one of the options, API Key, noc.ini file, or credentials.
 |URL Server|Server URL|https://roc.myrb.io/|
 |API KEY|User APIKey|eyJ0eXAiOiJKV2QiLCJhbGciOiJIUzI1MiJ9.eyJpc3MiOiJudHRwczpcL1wvZGV2My5teXJiLmlwXC9hcGlcL3VzZXJzXC9hcGlrZXlcL2dlbmVyYXRlIiwiaWF0IjoxNjg5MDI0NDI2LCJleHAiOjE3NTIwOTY0MjYsIm5iZiI6MTY4OTAyNDQyNiwianRpIjoiSUxQQWRoY3F3NkM1RmllUCIsInN1YiI6MzIsInBydiI6Ijg3ZTBhZjFlZjlmZDE1ODEyZmRlYzk3MTUzYTE0ZTBiMDQ3NTQ2YWEiLCJub2MiOm51bGx9.HZ4oFuOXL_VBlqAHyWkgJQr29bbBLSBnmcx6ij27zaI|
 |Set to var|Variable to store result without {}|var|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Tasks - Get Tasks
   
@@ -33,6 +34,7 @@ Get task
 |Parameters|Description|example|
 | --- | --- | --- |
 |Assign result to a Variable|Variable to store result|Variable|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Tasks - Create Task
   
@@ -42,6 +44,7 @@ Adds a new task
 |Task name|Variable where the name of the task must be entered|Task name|
 |Task Key|Variable to store new Task key, without {}|key|
 |Assign result to a Variable|Variable to store result|Variable|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Tasks - Set Priority
   
@@ -51,6 +54,7 @@ Set the priority of a task
 |Task Key|Task Key||
 |Priority|Priority for the task||
 |Assign result to a Variable|Variable to store result|Variable|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Tasks - Add Transaction
   
@@ -61,6 +65,7 @@ Add one new transaction
 |Transaction|Transaction to send. The input must be a list of lists, being the headers the first value of the main list.|[['Header1', 'Header2', 'Header3'],[1, 2, 3]]|
 |Has Headers|Si está marcado, tomará la primera lista como los títulos de las transacción.|True|
 |Assign result to a Variable|Variable to store result|Variable|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Tasks - Add multiple Transactions
   
@@ -71,6 +76,7 @@ Add new transactions
 |Transactions|Transactions to send. The input must be a list of lists, being the headers the first value of the main list.|[['Header1', 'Header2', 'Header3'],[1, 2, 3],[4, 5, 6],[7, 8, 9]]|
 |Has Headers|Si está marcado, tomará la primera lista como los títulos de las transacciones.|True|
 |Assign result to a Variable|Variable to store result|Variable|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Tasks - Get unprocessed transactions
   
@@ -79,6 +85,7 @@ Get every unprocessed transactions from a task
 | --- | --- | --- |
 |Task Key|Task Key||
 |Assign result to a Variable|Variable to store result|Variable|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Tasks - Set status
   
@@ -90,6 +97,7 @@ Change the status of a transaction
 |Transaction ID|Transaction ID||
 |Status|Select the status of the transaction||
 |Assign result to a Variable|Variable to store result|Variable|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Send alert
   
@@ -99,6 +107,7 @@ Send an alert message to the emails set into the Orchestrator Process
 |Process Token|Variable where the token of the process to be checked if it should stop or not must be entered|LGPS8DYPJCAVECEF|
 |Assign result to a Variable|Variable to store result|Variable|
 |Message|Message to be sent to the email defined in the process alert||
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Send custom log
   
@@ -109,6 +118,7 @@ Send custom log
 |Process Token|Variable where the token of the process to be checked if it should stop or not must be entered|LGPS8DYPJCAVECEF|
 |Message|Message to be sent to the email defined in the process alert||
 |Type|Select the type of log to send.|info|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Stop Framework
   
@@ -118,6 +128,7 @@ Send order to stop the framework
 |Process instance|ID of the process instance to stop|a2f64d5d9988c|
 |Process Token|Token of the process to stop|LGPS8DYPJCAVECEF|
 |Assign result to a Variable|Variable to store result|Variable|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Should Stop Framework?
   
@@ -127,6 +138,7 @@ Check if the framework should stop
 |Process instance|Variable where the process instance must be entered|a2f64d5d9988c|
 |Process Token|Variable where the token of the process to be checked if it should stop or not must be entered|LGPS8DYPJCAVECEF|
 |Assign result to a Variable|Variable to store result|Variable|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Get a Specific Asset
   
@@ -138,6 +150,7 @@ Obtains the specific asset that is indicated
 |Instance Key|Instance key of the process|6241c3a1dd96f8f92f|
 |Obtain extra data|Check to obtain extra data from the Assets|True|
 |Assign result to Variable|Variable where the result will be saved. Name of variable without {}|Variable|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Get All Assets
   
@@ -146,6 +159,7 @@ Get all the Assets and assign them to the corresponding variable
 | --- | --- | --- |
 |Obtain extra data|Check to obtain extra data from the Assets|True|
 |Assign result to Variable|Variable where the result will be saved. Name of variable without {}|Variable|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Add Asset
   
@@ -159,6 +173,7 @@ Add an Asset to your Orchestrator
 |Asset type|Type of the Asset to add|General|
 |Asset Value|Value of the Asset to add|A value|
 |Assign result to Variable|Variable where the result will be saved. Name of variable without {}|Variable|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Modify Asset
   
@@ -173,6 +188,7 @@ Modifies the specific asset that is indicated
 |New Asset type|New type of the Asset to modify|General|
 |New Asset Value|New value of the Asset to modify|A value|
 |Assign result to Variable|Variable where the result will be saved. Name of variable without {}|Variable|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Delete Asset
   
@@ -181,3 +197,4 @@ Deletes an existing Asset by ID.
 | --- | --- | --- |
 |Asset Id|ID of the Asset to delete.|Id_Asset|
 |Assign result to Variable|Variable where the result will be saved. Name of variable without {}|Variable|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
