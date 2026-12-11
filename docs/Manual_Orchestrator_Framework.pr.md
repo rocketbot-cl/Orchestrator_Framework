@@ -3,39 +3,40 @@
 
 
 # Orchestrator Framework
-  
-Este módulo permite trabalhar com tarefas e transações, imprimir logs no console, enviar alertas por e-mail ou enviar um sinal para parar o framework.  
+
+Este módulo permite trabalhar com tarefas e transações, imprimir logs no console, enviar alertas por e-mail ou enviar um sinal para parar o framework.
 
 *Read this in other languages: [English](Manual_Orchestrator_Framework.md), [Português](Manual_Orchestrator_Framework.pr.md), [Español](Manual_Orchestrator_Framework.es.md)*
-  
+
 ![banner](imgs/Banner_Orchestrator_Framework.jpg)
 ## Como instalar este módulo
-  
+
 Para instalar o módulo no Rocketbot Studio, pode ser feito de duas formas:
 1. Manual: __Baixe__ o arquivo .zip e descompacte-o na pasta módulos. O nome da pasta deve ser o mesmo do módulo e dentro dela devem ter os seguintes arquivos e pastas: \__init__.py, package.json, docs, example e libs. Se você tiver o aplicativo aberto, atualize seu navegador para poder usar o novo módulo.
-2. Automático: Ao entrar no Rocketbot Studio na margem direita você encontrará a seção **Addons**, selecione **Install Mods**, procure o módulo desejado e aperte instalar.  
+2. Automático: Ao entrar no Rocketbot Studio na margem direita você encontrará a seção **Addons**, selecione **Install Mods**, procure o módulo desejado e aperte instalar.
 
 
 ## Descrição do comando
 
 ### Login NOC
-  
+
 Faça login no NOC usando uma das opções, arquivo noc.ini, API Key ou credenciais.
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
 |URL Servidor|URL do servidor para se conectar|https://roc.myrb.io/|
 |API KEY|User APIKey|eyJ0eXAiOiJKV2QiLCJhbGciOiJIUzI1MiJ9.eyJpc3MiOiJudHRwczpcL1wvZGV2My5teXJiLmlwXC9hcGlcL3VzZXJzXC9hcGlrZXlcL2dlbmVyYXRlIiwiaWF0IjoxNjg5MDI0NDI2LCJleHAiOjE3NTIwOTY0MjYsIm5iZiI6MTY4OTAyNDQyNiwianRpIjoiSUxQQWRoY3F3NkM1RmllUCIsInN1YiI6MzIsInBydiI6Ijg3ZTBhZjFlZjlmZDE1ODEyZmRlYzk3MTUzYTE0ZTBiMDQ3NTQ2YWEiLCJub2MiOm51bGx9.HZ4oFuOXL_VBlqAHyWkgJQr29bbBLSBnmcx6ij27zaI|
+|Proxy|URL opcional do proxy para HTTP e HTTPS. Inclua http// ou https//.|http://proxy.company.com:8080|
 |Definir como variável|Variável para guardar resultado sem {}|var|
 
 ### Tarefas - Obter Tarefas
-  
+
 Obter tarefas
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
 |Atribuir resultado à variável|Variável para guardar|Variable|
 
 ### Tarefas - Criar Tarefa
-  
+
 Adiciona uma nova tarefa
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
@@ -44,7 +45,7 @@ Adiciona uma nova tarefa
 |Atribuir resultado à variável|Variável para guardar|Variable|
 
 ### Tarefas - Estabelecer Prioridade
-  
+
 Estabelecer a prioridade de uma tarefa
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
@@ -53,7 +54,7 @@ Estabelecer a prioridade de uma tarefa
 |Atribuir resultado à variável|Variável para guardar|Variable|
 
 ### Tarefas - Adicionar Transação
-  
+
 Adicionar uma nova transação
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
@@ -63,7 +64,7 @@ Adicionar uma nova transação
 |Atribuir resultado à variável|Variável para guardar|Variable|
 
 ### Tarefas - Adicionar várias Transações
-  
+
 Adicionar novas transações
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
@@ -73,7 +74,7 @@ Adicionar novas transações
 |Atribuir resultado à variável|Variável para guardar|Variable|
 
 ### Tarefas - Obter transações não processadas
-  
+
 Obter todas as transações não processadas de uma tarefa
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
@@ -81,7 +82,7 @@ Obter todas as transações não processadas de uma tarefa
 |Atribuir resultado à variável|Variável para guardar|Variable|
 
 ### Tarefas - Definir estado
-  
+
 Alterar o estado de uma transação
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
@@ -92,7 +93,7 @@ Alterar o estado de uma transação
 |Atribuir resultado à variável|Variável para guardar|Variable|
 
 ### Enviar alerta
-  
+
 Envie uma mensagem de alerta para os e-mails definidos no processo do orquestrador
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
@@ -101,7 +102,7 @@ Envie uma mensagem de alerta para os e-mails definidos no processo do orquestrad
 |Mensagem|Mensagem a enviar para o email definido no alerta do processo||
 
 ### Enviar log personalizado
-  
+
 Enviar log personalizado
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
@@ -111,7 +112,7 @@ Enviar log personalizado
 |Tipo|Selecione o tipo de log a enviar.|info|
 
 ### Parar Framework
-  
+
 Enviar ordem para parar o framework
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
@@ -120,7 +121,7 @@ Enviar ordem para parar o framework
 |Atribuir resultado à variável|Variável para guardar|Variable|
 
 ### Deve parar o Framework?
-  
+
 Verifique se o framework deve parar
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
@@ -129,7 +130,7 @@ Verifique se o framework deve parar
 |Atribuir resultado à variável|Variável para guardar|Variable|
 
 ### Obter Asset específico
-  
+
 Obtém o ativo específico indicado
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
@@ -140,7 +141,7 @@ Obtém o ativo específico indicado
 |Atribuir resultado a variável|Variável onde o resultado será salvo. Nome da variável sem chaves {}|Variável|
 
 ### Obter todos os Assets
-  
+
 Obtém todos os Assets e os atribui a variável correspondente
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
@@ -148,7 +149,7 @@ Obtém todos os Assets e os atribui a variável correspondente
 |Atribua resultado à Variável|Variável onde o resultado será salvo. Nome da variável sem chaves {}|Variável|
 
 ### Adicionar Asset
-  
+
 Adiciona um Asset ao seu Orquestrador
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
@@ -161,7 +162,7 @@ Adiciona um Asset ao seu Orquestrador
 |Atribuir resultado a variável|Variável onde o resultado será salvo. Nome da variável sem chaves {}|Variável|
 
 ### Modifica o ativo específico
-  
+
 Modifica o ativo específico indicado
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
@@ -175,7 +176,7 @@ Modifica o ativo específico indicado
 |Atribuir resultado a variável|Variável onde o resultado será salvo. Nome da variável sem chaves {}|Variável|
 
 ### Excluir Asset
-  
+
 Exclui um Asset existente pelo ID.
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
