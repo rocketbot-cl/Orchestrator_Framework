@@ -3,39 +3,40 @@
 
 
 # Orchestrator Framework
-  
-This module allows working with tasks and transactions, print logs to the console, send email alerts or send a signal to stop the framework.  
+
+This module allows working with tasks and transactions, print logs to the console, send email alerts or send a signal to stop the framework.
 
 *Read this in other languages: [English](Manual_Orchestrator_Framework.md), [Português](Manual_Orchestrator_Framework.pr.md), [Español](Manual_Orchestrator_Framework.es.md)*
-  
+
 ![banner](imgs/Banner_Orchestrator_Framework.jpg)
 ## How to install this module
-  
+
 To install the module in Rocketbot Studio, it can be done in two ways:
 1. Manual: __Download__ the .zip file and unzip it in the modules folder. The folder name must be the same as the module and inside it must have the following files and folders: \__init__.py, package.json, docs, example and libs. If you have the application open, refresh your browser to be able to use the new module.
-2. Automatic: When entering Rocketbot Studio on the right margin you will find the **Addons** section, select **Install Mods**, search for the desired module and press install.  
+2. Automatic: When entering Rocketbot Studio on the right margin you will find the **Addons** section, select **Install Mods**, search for the desired module and press install.
 
 
 ## Description of the commands
 
 ### Login NOC
-  
+
 Login to NOC using one of the options, API Key, noc.ini file, or credentials.
 |Parameters|Description|example|
 | --- | --- | --- |
 |URL Server|Server URL|https://roc.myrb.io/|
 |API KEY|User APIKey|eyJ0eXAiOiJKV2QiLCJhbGciOiJIUzI1MiJ9.eyJpc3MiOiJudHRwczpcL1wvZGV2My5teXJiLmlwXC9hcGlcL3VzZXJzXC9hcGlrZXlcL2dlbmVyYXRlIiwiaWF0IjoxNjg5MDI0NDI2LCJleHAiOjE3NTIwOTY0MjYsIm5iZiI6MTY4OTAyNDQyNiwianRpIjoiSUxQQWRoY3F3NkM1RmllUCIsInN1YiI6MzIsInBydiI6Ijg3ZTBhZjFlZjlmZDE1ODEyZmRlYzk3MTUzYTE0ZTBiMDQ3NTQ2YWEiLCJub2MiOm51bGx9.HZ4oFuOXL_VBlqAHyWkgJQr29bbBLSBnmcx6ij27zaI|
+|Proxy|Optional proxy URL for HTTP and HTTPS. Include http// or https//.|http://proxy.company.com:8080|
 |Set to var|Variable to store result without {}|var|
 
 ### Tasks - Get Tasks
-  
+
 Get task
 |Parameters|Description|example|
 | --- | --- | --- |
 |Assign result to a Variable|Variable to store result|Variable|
 
 ### Tasks - Create Task
-  
+
 Adds a new task
 |Parameters|Description|example|
 | --- | --- | --- |
@@ -44,7 +45,7 @@ Adds a new task
 |Assign result to a Variable|Variable to store result|Variable|
 
 ### Tasks - Set Priority
-  
+
 Set the priority of a task
 |Parameters|Description|example|
 | --- | --- | --- |
@@ -53,7 +54,7 @@ Set the priority of a task
 |Assign result to a Variable|Variable to store result|Variable|
 
 ### Tasks - Add Transaction
-  
+
 Add one new transaction
 |Parameters|Description|example|
 | --- | --- | --- |
@@ -63,7 +64,7 @@ Add one new transaction
 |Assign result to a Variable|Variable to store result|Variable|
 
 ### Tasks - Add multiple Transactions
-  
+
 Add new transactions
 |Parameters|Description|example|
 | --- | --- | --- |
@@ -73,7 +74,7 @@ Add new transactions
 |Assign result to a Variable|Variable to store result|Variable|
 
 ### Tasks - Get unprocessed transactions
-  
+
 Get every unprocessed transactions from a task
 |Parameters|Description|example|
 | --- | --- | --- |
@@ -81,7 +82,7 @@ Get every unprocessed transactions from a task
 |Assign result to a Variable|Variable to store result|Variable|
 
 ### Tasks - Set status
-  
+
 Change the status of a transaction
 |Parameters|Description|example|
 | --- | --- | --- |
@@ -92,7 +93,7 @@ Change the status of a transaction
 |Assign result to a Variable|Variable to store result|Variable|
 
 ### Send alert
-  
+
 Send an alert message to the emails set into the Orchestrator Process
 |Parameters|Description|example|
 | --- | --- | --- |
@@ -101,7 +102,7 @@ Send an alert message to the emails set into the Orchestrator Process
 |Message|Message to be sent to the email defined in the process alert||
 
 ### Send custom log
-  
+
 Send custom log
 |Parameters|Description|example|
 | --- | --- | --- |
@@ -111,7 +112,7 @@ Send custom log
 |Type|Select the type of log to send.|info|
 
 ### Stop Framework
-  
+
 Send order to stop the framework
 |Parameters|Description|example|
 | --- | --- | --- |
@@ -120,7 +121,7 @@ Send order to stop the framework
 |Assign result to a Variable|Variable to store result|Variable|
 
 ### Should Stop Framework?
-  
+
 Check if the framework should stop
 |Parameters|Description|example|
 | --- | --- | --- |
@@ -129,7 +130,7 @@ Check if the framework should stop
 |Assign result to a Variable|Variable to store result|Variable|
 
 ### Get a Specific Asset
-  
+
 Obtains the specific asset that is indicated
 |Parameters|Description|example|
 | --- | --- | --- |
@@ -140,7 +141,7 @@ Obtains the specific asset that is indicated
 |Assign result to Variable|Variable where the result will be saved. Name of variable without {}|Variable|
 
 ### Get All Assets
-  
+
 Get all the Assets and assign them to the corresponding variable
 |Parameters|Description|example|
 | --- | --- | --- |
@@ -148,7 +149,7 @@ Get all the Assets and assign them to the corresponding variable
 |Assign result to Variable|Variable where the result will be saved. Name of variable without {}|Variable|
 
 ### Add Asset
-  
+
 Add an Asset to your Orchestrator
 |Parameters|Description|example|
 | --- | --- | --- |
@@ -161,7 +162,7 @@ Add an Asset to your Orchestrator
 |Assign result to Variable|Variable where the result will be saved. Name of variable without {}|Variable|
 
 ### Modify Asset
-  
+
 Modifies the specific asset that is indicated
 |Parameters|Description|example|
 | --- | --- | --- |
@@ -175,7 +176,7 @@ Modifies the specific asset that is indicated
 |Assign result to Variable|Variable where the result will be saved. Name of variable without {}|Variable|
 
 ### Delete Asset
-  
+
 Deletes an existing Asset by ID.
 |Parameters|Description|example|
 | --- | --- | --- |
