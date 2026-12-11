@@ -7,7 +7,7 @@
     "pr": "Este módulo permite trabalhar com tarefas e transações, imprimir logs no console, enviar alertas por e-mail ou enviar um sinal para parar o framework."
   },
   "disclaimer": "THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM “AS IS” WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.",
-  "version": "1.6.4",
+  "version": "1.6.5",
   "license": "MIT",
   "homepage": "http://rocketbot.com",
   "linux": true,
@@ -88,6 +88,26 @@
             },
             "id": "apikey",
             "css": "col-md-12"
+          },
+          {
+            "type": "input",
+            "id": "proxy_url",
+            "css": "col-md-12",
+            "data_type": "str",
+            "default": null,
+            "required": false,
+            "placeholder": "http://proxy.company.com:8080",
+            "title": {"es": "Proxy", "en": "Proxy", "pr": "Proxy"},
+            "description": {
+              "es": "URL opcional del proxy para HTTP y HTTPS. Incluya http:// o https://.",
+              "en": "Optional proxy URL for HTTP and HTTPS. Include http:// or https://.",
+              "pr": "URL opcional do proxy para HTTP e HTTPS. Inclua http:// ou https://."
+            },
+            "help": {
+              "es": "Ejemplo: http://usuario:clave@host:8080. Tiene prioridad sobre noc.ini. En [NOC] puede usar proxy={\"http\":\"http://host:8080\",\"https\":\"http://host:8080\"}.",
+              "en": "Example: http://user:password@host:8080. Overrides noc.ini. In [NOC] you can use proxy={\"http\":\"http://host:8080\",\"https\":\"http://host:8080\"}.",
+              "pr": "Exemplo: http://usuario:senha@host:8080. Tem prioridade sobre noc.ini. Em [NOC] pode usar proxy={\"http\":\"http://host:8080\",\"https\":\"http://host:8080\"}."
+            }
           },
           {
             "type": "input",
@@ -2044,4 +2064,3 @@
 }
 ]
 }
-
