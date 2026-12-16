@@ -3,39 +3,40 @@
 
 
 # Orchestrator Framework
-  
-Este módulo permite trabajar con tareas y transacciones, imprimir logs a la consola, enviar alertas por correo electrónico o enviar una señal para detener el framework.  
+
+Este módulo permite trabajar con tareas y transacciones, imprimir logs a la consola, enviar alertas por correo electrónico o enviar una señal para detener el framework.
 
 *Read this in other languages: [English](Manual_Orchestrator_Framework.md), [Português](Manual_Orchestrator_Framework.pr.md), [Español](Manual_Orchestrator_Framework.es.md)*
-  
+
 ![banner](imgs/Banner_Orchestrator_Framework.jpg)
 ## Como instalar este módulo
-  
+
 Para instalar el módulo en Rocketbot Studio, se puede hacer de dos formas:
 1. Manual: __Descargar__ el archivo .zip y descomprimirlo en la carpeta modules. El nombre de la carpeta debe ser el mismo al del módulo y dentro debe tener los siguientes archivos y carpetas: \__init__.py, package.json, docs, example y libs. Si tiene abierta la aplicación, refresca el navegador para poder utilizar el nuevo modulo.
-2. Automática: Al ingresar a Rocketbot Studio sobre el margen derecho encontrara la sección de **Addons**, seleccionar **Install Mods**, buscar el modulo deseado y presionar install.  
+2. Automática: Al ingresar a Rocketbot Studio sobre el margen derecho encontrara la sección de **Addons**, seleccionar **Install Mods**, buscar el modulo deseado y presionar install.
 
 
 ## Descripción de los comandos
 
 ### Login NOC
-  
+
 Inicie sesión en NOC utilizando unda de las opciones, API Key, archivo noc.ini o credenciales.
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
 |URL Servidor|URL del servidor a donde se conecta|https://roc.myrb.io/|
 |API KEY|User APIKey|eyJ0eXAiOiJKV2QiLCJhbGciOiJIUzI1MiJ9.eyJpc3MiOiJudHRwczpcL1wvZGV2My5teXJiLmlwXC9hcGlcL3VzZXJzXC9hcGlrZXlcL2dlbmVyYXRlIiwiaWF0IjoxNjg5MDI0NDI2LCJleHAiOjE3NTIwOTY0MjYsIm5iZiI6MTY4OTAyNDQyNiwianRpIjoiSUxQQWRoY3F3NkM1RmllUCIsInN1YiI6MzIsInBydiI6Ijg3ZTBhZjFlZjlmZDE1ODEyZmRlYzk3MTUzYTE0ZTBiMDQ3NTQ2YWEiLCJub2MiOm51bGx9.HZ4oFuOXL_VBlqAHyWkgJQr29bbBLSBnmcx6ij27zaI|
+|Proxy|URL opcional del proxy para HTTP y HTTPS. Incluya http// o https//.|http://proxy.company.com:8080|
 |Asignar a variable|Variable donde guardar resultado sin {}|var|
 
 ### Tareas - Obtener Tareas
-  
+
 Obtener tareas
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
 |Asignar resultado a Variable|Variable donde guardar|Variable|
 
 ### Tareas - Crear Tarea
-  
+
 Agrega una nueva tarea
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
@@ -44,7 +45,7 @@ Agrega una nueva tarea
 |Asignar resultado a Variable|Variable donde guardar|Variable|
 
 ### Tareas - Establecer Prioridad
-  
+
 Establecer la prioridad de una tarea
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
@@ -53,7 +54,7 @@ Establecer la prioridad de una tarea
 |Asignar resultado a Variable|Variable donde guardar|Variable|
 
 ### Tareas - Agregar Transacción
-  
+
 Agrega una nueva transacción
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
@@ -63,7 +64,7 @@ Agrega una nueva transacción
 |Asignar resultado a Variable|Variable donde guardar|Variable|
 
 ### Tareas - Agregar multiples Transacciones
-  
+
 Agrega nuevas transacción
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
@@ -73,7 +74,7 @@ Agrega nuevas transacción
 |Asignar resultado a Variable|Variable donde guardar|Variable|
 
 ### Tareas - Obtener transacciones sin procesar
-  
+
 Obtenga todas las transacciones no procesadas de una tarea
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
@@ -81,7 +82,7 @@ Obtenga todas las transacciones no procesadas de una tarea
 |Asignar resultado a Variable|Variable donde guardar|Variable|
 
 ### Tarea - Establecer estado
-  
+
 Cambiar el estado de una transacción
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
@@ -92,7 +93,7 @@ Cambiar el estado de una transacción
 |Asignar resultado a Variable|Variable donde guardar|Variable|
 
 ### Enviar alerta
-  
+
 Envia un mensaje de alerta a los correos electrónicos configurados en el proceso de orquestador
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
@@ -101,7 +102,7 @@ Envia un mensaje de alerta a los correos electrónicos configurados en el proces
 |Mensaje|Mensaje que se enviara al correo definido en el alerta del proceso||
 
 ### Enviar log personalizado
-  
+
 Enviar log personalizado
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
@@ -111,7 +112,7 @@ Enviar log personalizado
 |Tipo|Seleccionar el tipo de log a enviar.|info|
 
 ### Detener Framework
-  
+
 Enviar orden para detener el framework
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
@@ -120,7 +121,7 @@ Enviar orden para detener el framework
 |Asignar resultado a Variable|Variable donde guardar|Variable|
 
 ### ¿Debe detenerse el Framework?
-  
+
 Verifica si el framework debe detenerse
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
@@ -129,7 +130,7 @@ Verifica si el framework debe detenerse
 |Asignar resultado a Variable|Variable donde guardar|Variable|
 
 ### Obtener Asset Específico
-  
+
 Obtiene el asset especifico que se le indique
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
@@ -140,7 +141,7 @@ Obtiene el asset especifico que se le indique
 |Asignar resultado a Variable|Variable donde se guardara el resultado. Nombre de variable sin llaves {}|Variable|
 
 ### Obtener Todos los Assets
-  
+
 Obtiene todos los Assets y los asigna a la variable correspondiente
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
@@ -148,7 +149,7 @@ Obtiene todos los Assets y los asigna a la variable correspondiente
 |Asignar resultado a Variable|Variable donde se guardara el resultado. Nombre de variable sin llaves {}|Variable|
 
 ### Agregar Asset
-  
+
 Agrega un Asset a tu Orquestador
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
@@ -161,7 +162,7 @@ Agrega un Asset a tu Orquestador
 |Asignar resultado a Variable|Variable donde se guardara el resultado. Nombre de variable sin llaves {}|Variable|
 
 ### Modificar Asset
-  
+
 Modifica el asset especifico que se le indique
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
@@ -175,7 +176,7 @@ Modifica el asset especifico que se le indique
 |Asignar resultado a Variable|Variable donde se guardara el resultado. Nombre de variable sin llaves {}|Variable|
 
 ### Eliminar Asset
-  
+
 Elimina un Asset existente mediante su ID.
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
