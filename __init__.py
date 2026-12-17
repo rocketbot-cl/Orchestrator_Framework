@@ -5,6 +5,7 @@ import os
 import configparser
 import ast
 import re
+import requests
 
 tmp_global_obj = tmp_global_obj # type: ignore
 GetParams = GetParams # type: ignore
@@ -193,11 +194,19 @@ if module in ('Login', 'loginNOC'):
             server=server_, user=username, password=password,
             ini_path=path, apikey=api_key
         )
-        token = orchestrator_service.get_authorization_token(verify=verify_ssl)
+        proxies = OrchestatorCommon.get_login_proxies({
+            'proxy_url': GetParams('proxy_url'),
+            'http_proxy': GetParams('http_proxy'),
+            'https_proxy': GetParams('https_proxy')
+        }, iframe)
+        proxies = OrchestatorCommon.merge_proxies(orchestrator_service.proxies, proxies)
+        token = orchestrator_service.get_authorization_token(
+            proxies=proxies, verify=verify_ssl
+        )
         server_ = orchestrator_service.server
         configFormObject = ConfigObject(
             token, server_, orchestrator_service.user,
-            orchestrator_service.password, api_key, None, verify_ssl
+            orchestrator_service.password, api_key, proxies, verify_ssl
         )
         res = configFormObject.post('/api/formData/all')
         if res.status_code != 200:
@@ -222,7 +231,7 @@ if module == 'GetTasks':
 
     try:
         res = requests.post(configFormObject.server_ + f'/api/tasks/list',
-                            headers={'Authorization': "Bearer " + configFormObject.token}, proxies=None)
+                            headers={'Authorization': "Bearer " + configFormObject.token}, proxies=configFormObject.proxies)
         
         res_ = res.json()
        
@@ -251,7 +260,7 @@ if module == 'AddTask':
     try:
         res = requests.post(configFormObject.server_ + f'/api/tasks/add',
                             json=payload,
-                            headers={'Authorization': "Bearer " + configFormObject.token}, proxies=None)
+                            headers={'Authorization': "Bearer " + configFormObject.token}, proxies=configFormObject.proxies)
         
     
         res_ = res.json()
@@ -289,7 +298,7 @@ if module == 'PriorityTask': #Listo
         data = {'priority': priority_value}
         print("PAYLOAD ENVIADO:", data)
         res = requests.post(configFormObject.server_ + f'/api/tasks/{key_}/setPriority', json=data,
-                            headers={'Authorization': "Bearer " + configFormObject.token}, proxies=None)
+                            headers={'Authorization': "Bearer " + configFormObject.token}, proxies=configFormObject.proxies)
         res_ = res.json()
         if res.status_code == 200:
             if var_:
